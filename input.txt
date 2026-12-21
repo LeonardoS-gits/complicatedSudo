@@ -1,0 +1,10 @@
+say "Hello World".
+
+say "stop leo".
+
+please ask "Hi what is your name? " into name.
+
+
+
+
+please say "hello".
