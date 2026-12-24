@@ -5,6 +5,9 @@ while read -l line
     set -a code $line
 end <input.txt
 
+set variable
+set variableData
+
 
 set linecount 0
 for line in $code
@@ -12,7 +15,10 @@ for line in $code
     set end $token[-1]
     set linecount (math $linecount+1)
 
-    if not test -z "$line"
+    if test "$line[1]" != "#"
+        continue
+
+    else if not test -z "$line"
         if not string match -q "*." -- "$end"
             echo "PeriodError on line" $linecount
             exit 1
@@ -35,10 +41,12 @@ for line in $code
     set cmd (string lower "$cmd"); or true
     set linecount (math $linecount+1)
     set openingQuotes 2
+    set pleaseLine false
 
     if test (math $linecount % 5) = 0
         set cmd $token[2]
         set openingQuotes 3
+        set pleaseLine true
     end
     
     switch $cmd
@@ -47,10 +55,33 @@ for line in $code
                 set token (string replace -a '"' "" $token)
                 set token (string replace -a "." "" $token)
                 echo $token[$openingQuotes..-1]
+
             else
-                echo "SyntaxError on line" $linecount "quotations missing" 
-                exit 1
+                set i 1
+                set token (string replace -a "." "" $token)
+                if test $pleaseLine = true
+                    set statedVariable  (string replace -a ' ' "" $token[3])
+                else 
+                    set statedVariable  (string replace -a ' ' "" $token[2])
+                end
+                
+
+                for word in $variable
+                    if test $pleaseLine = true; and contains -- "$statedVariable" $variable[$i]
+                        echo $variableData[$i]
+                        break
+                    else if contains -- "$statedVariable" $variable[$i]
+                        echo $variableData[$i]
+                        break
+                    end
+                    set i (math $i+1)
+                end
             end
+            
+            #else
+                #echo "SyntaxError on line" $linecount "quotations missing" 
+                #exit 1
+            #end
         case "ask"
 
             set token (string replace -a '.' "" $token)
@@ -95,6 +126,14 @@ for line in $code
 
                 read -g -P "$prompt" $varName
             end
+
+            set -a variable $varName
+            set -a variableData $$varName
+
+            set variable (string replace -a ' ' "" $variable)
+
+            #echo Current variables: $variable
+            #echo Data inside variables: $variableData
 
 
             #double sign to extract the varible in the varible

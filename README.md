@@ -11,6 +11,7 @@ Keywords are not case sensitive, however variables are
 
 The keyword "Say" would print whatever is after it
 You must put quotes into whatever is getting printed
+Variables are unique, they require no quotes and must be declared before
 
 Ex: Say "I love coding!".
 Output:I love coding!

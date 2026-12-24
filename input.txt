@@ -1,10 +1,13 @@
 say "Hello World".
 
-say "stop leo".
+#Asking the user questions
 
-please ask "Hi what is your name? " into name.
+please ask "What would you like to do today? " into stuff.
 
+ask "How old are you? " into age.
 
+say "You want to do ".
+please say stuff.
 
-
-please say "hello".
+#no please here
+say "hello".
