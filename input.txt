@@ -1,13 +1,16 @@
-say "Hello World".
+say "Hello World!".
 
 #Asking the user questions
 
-please ask "What would you like to do today? " into stuff.
+please ask "What is your name? " into name.
 
 ask "How old are you? " into age.
 
-say "You want to do ".
-please say stuff.
+say "Hello ".
+please say name.
 
+say " ".
+say "You are currently ".
+say age.
+please say "years old".
 #no please here
-say "hello".
